@@ -70,6 +70,22 @@ starmynd:
   render_mode: text
 ```
 
+**CLI upload behavior:** When uploaded via `starmynd kb upload`, the YAML frontmatter is parsed:
+- `title` becomes the node title
+- `node_type` maps to the KB node type (fact, concept, playbook, source, strategy)
+- `namespace` determines which KB to upload to (use namespace UUID from `.starmynd/namespaces/_index.yaml`)
+- `render_mode: text` stores the markdown body as text content
+- `tags` become searchable node tags
+
+**Upload commands:**
+```bash
+# Single file
+starmynd kb upload --namespace <id> --file knowledge/internal/about-me.md
+
+# Entire directory
+starmynd kb upload-dir --namespace <id> --directory knowledge/internal/
+```
+
 ## Output Location
 
 Save to: the target knowledge file path

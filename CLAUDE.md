@@ -60,9 +60,46 @@ If a knowledge file is empty or missing, tell the user: "I'll give you better re
 
 ---
 
+## First-Run Detection
+
+On every session start, check if `.starmynd/config.yaml` exists.
+
+**If it does NOT exist:** The user hasn't connected to StarMynd yet. Show:
+```
+No StarMynd connection detected. You can work locally, or connect with:
+  /setup    (guided wizard)
+  or: npm install -g @starmynd/cli && starmynd init
+```
+
+**If it exists but `last_pull` is empty:** Config created but never pulled. Suggest:
+```
+StarMynd config found but workspace not synced. Run: starmynd pull
+```
+
+**If it exists and `last_pull` is set:** Connected. Proceed normally.
+
+This check is silent after the first connection. Do not nag on every session.
+
+---
+
 ## StarMynd Integration
 
-This workspace is a **local emulator** for StarMynd. You build and validate entities locally, then push them to your StarMynd workspace via the CLI.
+This workspace is a **local emulator** for StarMynd. You build and validate entities locally, then push them to your StarMynd workspace via the CLI (`@starmynd/cli`).
+
+### CLI Reference
+
+Full CLI documentation lives in `tools/cli/`. API endpoint docs in `tools/api/`.
+
+| Action | CLI Command |
+|--------|-------------|
+| Connect | `starmynd init` |
+| Check health | `starmynd status` |
+| Pull state | `starmynd pull` |
+| Push entities | `starmynd push <path>` |
+| Validate | `starmynd validate [path]` |
+| Compare | `starmynd diff` |
+| Upload KB | `starmynd kb upload --namespace <id> --file <path>` |
+| Preview HTML | `starmynd preview <file> --responsive` |
 
 ### What Uploads vs What Stays Local
 
@@ -83,10 +120,10 @@ This workspace is a **local emulator** for StarMynd. You build and validate enti
 
 ### Push Workflow
 
-1. Run `/validate` to check all entities against StarMynd schemas
+1. Run `/validate` (invokes `starmynd validate .`) to check all entities against StarMynd schemas
 2. Fix any validation errors
-3. Run `/push` to upload validated entities
-4. Check `.starmynd/GUIDE.md` for sync status
+3. Run `/push` (invokes `starmynd push <path> --dry-run`, then `starmynd push <path>`) to upload validated entities
+4. Run `starmynd pull` to refresh `.starmynd/GUIDE.md` with updated state
 
 ---
 
@@ -218,9 +255,10 @@ projects/                        # Scoped work containers
 ### StarMynd Integration
 | Command | What It Does |
 |---------|--------------|
-| `/setup` | Connect to your StarMynd workspace |
-| `/validate` | Validate all entities against StarMynd schemas |
-| `/push` | Push validated entities to StarMynd |
+| `/setup` | Connect to your StarMynd workspace (runs `starmynd init`) |
+| `/validate` | Validate all entities against StarMynd schemas (runs `starmynd validate`) |
+| `/push` | Push validated entities to StarMynd (runs `starmynd push`) |
+| `/status` | Check workspace connection health (runs `starmynd status`) |
 | `/build [type]` | Build new agent, workflow, skill, command, or HTML template |
 
 ### Get Work Done

@@ -6,53 +6,80 @@ This is a template repository for local development with Claude Code. It mirrors
 
 ---
 
-## Get Started in 3 Steps
+## Get Started (Under 2 Minutes)
 
-### Step 1: Open in Claude Code
+### 1. Clone and install the CLI
 
 ```bash
 git clone https://github.com/starmynd-org/starmynd-starter my-workspace
 cd my-workspace
+npm install -g @starmynd/cli
+```
+
+### 2. Connect your workspace
+
+```bash
+starmynd init
+```
+
+Follow the prompts: enter your workspace slug and API key (from Settings > API Keys in StarMynd). This creates `.starmynd/config.yaml` and pulls your workspace state.
+
+### 3. Open in Claude Code
+
+```bash
 claude
 ```
 
 Claude reads `CLAUDE.md` automatically and knows the entire system.
 
-### Step 2: Run Your First Briefing
+### 4. Build something
 
 ```
-/morning
+/build agent
 ```
 
-You get a daily briefing with priorities, quick wins, and a suggested schedule. Even before personalization, this works.
+Forge interviews you, validates against StarMynd schemas, and produces a CLI-compatible agent file.
 
-### Step 3: Tell Claude About Yourself
+### 5. Validate and push
 
 ```
-Help me fill in knowledge/internal/about-me.md
+/validate
+/push
 ```
 
-Claude interviews you. 5 minutes of questions, and every agent in the system knows who you are, what you do, and what you care about.
+Or directly via CLI:
+```bash
+starmynd validate agents/
+starmynd push agents/
+```
 
 **That's it. You're running.**
 
 ---
 
-## Connect to StarMynd (Optional)
+## CLI Quick Reference
 
-If you have a StarMynd workspace, connect it:
+| Command | Purpose |
+|---------|---------|
+| `starmynd init` | Connect to your workspace |
+| `starmynd status` | Check connection health |
+| `starmynd pull` | Download workspace state |
+| `starmynd push <path>` | Upload entities |
+| `starmynd push <path> --dry-run` | Preview what would be pushed |
+| `starmynd diff` | Compare local vs remote |
+| `starmynd validate [path]` | Validate against schemas |
+| `starmynd list agents` | List remote entities |
+| `starmynd get agent <slug>` | Get entity details |
+| `starmynd create agent --from <file>` | Create entity from file |
+| `starmynd kb upload --namespace <id> --file <path>` | Upload KB node |
+| `starmynd kb upload-dir --namespace <id> --directory <dir>` | Bulk upload KB |
+| `starmynd kb pull --namespace <id>` | Export namespace as ZIP |
+| `starmynd kb preview --file <path>` | Preview HTML in browser |
+| `starmynd preview <file> --responsive` | Responsive HTML preview |
+| `starmynd auth login` | Authenticate (OAuth or API key) |
+| `starmynd auth status` | Check auth state |
 
-```
-/setup
-```
-
-This walks you through connecting your workspace via API key. Once connected:
-
-- `/validate` checks all local entities against StarMynd schemas
-- `/push` uploads validated entities to your workspace
-- `/build` creates new entities that conform to StarMynd formats
-
-You can work entirely locally without connecting. StarMynd adds cloud execution, dashboards, and team collaboration.
+Full CLI docs: `tools/cli/`
 
 ---
 
@@ -67,10 +94,10 @@ You can work entirely locally without connecting. StarMynd adds cloud execution,
 | **Data** | `data/` | Metrics, HTML component library, targets |
 | **Commands** | `.claude/commands/` | Slash commands that trigger everything |
 | **Rules** | `.claude/rules/` | Quality, voice, security, and StarMynd schema rules |
+| **Tools** | `tools/` | CLI and API reference docs |
 | **Outputs** | `outputs/` | Everything produced (stays local) |
 | **Memory** | `memory/` | Session logs and learnings (stays local) |
 | **Projects** | `projects/` | Scoped work with plans and tasks |
-| **Tools** | `tools/` | Integration reference docs |
 
 ---
 
@@ -88,7 +115,6 @@ data/html-library/
 Each HTML file uses **placeholder tokens** that agents swap at render time:
 
 ```html
-<!-- YAML frontmatter in HTML comment -->
 <!--
 title: Hero Section
 component_type: section
@@ -105,7 +131,8 @@ placeholders: [HEADLINE, SUBHEADLINE, CTA_TEXT, CTA_URL, HERO_IMAGE_URL]
 </div>
 ```
 
-When pushed to StarMynd, these become Visual KB nodes in your knowledge graph.
+Preview locally: `starmynd preview data/html-library/email/hero-section.html --responsive`
+Upload to StarMynd: `starmynd kb upload-dir --namespace <id> --directory data/html-library/`
 
 ---
 
@@ -129,7 +156,7 @@ When pushed to StarMynd, these become Visual KB nodes in your knowledge graph.
 | New HTML component | `/build template` | Blueprint designs with placeholder tokens |
 | New slash command | `/build command` | Relay wires up the trigger |
 
-All builders validate output against StarMynd schemas automatically.
+All builders validate output against StarMynd schemas and produce CLI-compatible files that `starmynd push` accepts.
 
 ---
 
@@ -154,6 +181,16 @@ Agents without context produce generic output. Agents with your context produce 
 
 ---
 
+## Working Without StarMynd
+
+You can use this workspace entirely locally. No StarMynd account needed.
+
+- All agents, workflows, skills, and knowledge work in Claude Code
+- Commands like `/morning`, `/evening`, `/build`, `/research` work offline
+- StarMynd adds: cloud execution, team collaboration, dashboards, and the visual KB browser
+
+---
+
 ## Folder Structure
 
 ```
@@ -161,6 +198,9 @@ starmynd-starter/
 ├── CLAUDE.md                    # System brain (auto-loaded)
 ├── README.md                    # This file
 ├── .starmynd/                   # StarMynd connection config
+│   ├── config.yaml              # Connection (gitignored, created by starmynd init)
+│   ├── config.example.yaml      # Template
+│   └── GUIDE.md                 # Auto-generated workspace state
 ├── .claude/
 │   ├── commands/                # Slash commands (/morning, /build, /push, etc.)
 │   └── rules/
@@ -183,7 +223,10 @@ starmynd-starter/
 │   ├── catalogs/                # Metric + dimension definitions
 │   ├── html-library/            # Visual KB: email, reports, dashboards
 │   └── targets/                 # Goals and benchmarks
-├── tools/                       # Integration reference docs
+├── tools/                       # CLI and API reference docs
+│   ├── cli/                     # CLI command documentation
+│   ├── api/                     # API endpoint documentation
+│   └── connections.json         # Data connection config template
 ├── outputs/                     # Produced work (local only)
 ├── memory/                      # Session logs (local only)
 └── projects/                    # Scoped work containers
@@ -196,14 +239,17 @@ starmynd-starter/
 **Do I need a StarMynd account?**
 No. You can use this entirely locally with Claude Code. StarMynd adds cloud execution, team collaboration, and dashboards.
 
+**How do I install the CLI?**
+`npm install -g @starmynd/cli`. Then `starmynd init` to connect.
+
 **What's the HTML component library?**
-Pre-built, reusable HTML templates with placeholder tokens. Agents assemble them into polished emails, reports, and dashboards. When pushed to StarMynd, they become Visual KB nodes.
+Pre-built, reusable HTML templates with placeholder tokens. Agents assemble them into polished emails, reports, and dashboards. When pushed to StarMynd, they become Visual KB nodes. Preview with `starmynd preview <file> --responsive`.
 
 **Can I break anything?**
-No. Everything is files. If something goes wrong, undo with git. Nothing connects to external services until you run `/setup`.
+No. Everything is files. If something goes wrong, undo with git. Nothing connects to external services until you run `starmynd init`.
 
-**How is this different from the AI Impact Skool starter repo?**
-This is the StarMynd-specific version. It adds StarMynd schema validation, the push/pull workflow, the HTML component library, and conformance rules that ensure everything you build works in StarMynd.
+**How do I push to StarMynd?**
+`starmynd validate .` to check, then `starmynd push <path>` to upload. Or use `/validate` and `/push` in Claude Code.
 
 ---
 

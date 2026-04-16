@@ -1,22 +1,24 @@
 # Push to StarMynd
 
-Upload validated local entities to your StarMynd workspace.
+Upload validated local entities to your StarMynd workspace using the StarMynd CLI.
 
 ## Prerequisites
 
-- `.starmynd/config.yaml` must exist with valid credentials (run `/setup` first)
-- All entities must pass validation (run `/validate` first)
+- StarMynd CLI installed: `npm install -g @starmynd/cli`
+- Authenticated: `starmynd auth status` shows valid credentials (run `/setup` if not)
+- All entities pass validation (run `/validate` first)
 
 ## Steps
 
 ### Step 1: Check Connection
 
-Read `.starmynd/config.yaml`. Verify workspace slug and API key are set.
-If not configured, tell the user to run `/setup` first.
+Run `starmynd status` via shell to verify workspace connection. If the CLI reports "NO AUTH" or "UNREACHABLE", tell the user to run `/setup` first.
+
+If `.starmynd/config.yaml` does not exist, tell the user: "No workspace connected. Run `/setup` to connect."
 
 ### Step 2: Run Validation
 
-Run the `/validate` process. If any errors exist, stop and tell the user to fix them first.
+Run `starmynd validate .` via shell. If any errors are reported, stop and show them. The user must fix validation errors before pushing.
 
 ### Step 3: Identify Pushable Entities
 
@@ -31,45 +33,56 @@ Scan all uploadable directories for files with a `starmynd` frontmatter block:
 
 Files without a `starmynd` block are skipped (local-only).
 
-### Step 4: Show Push Plan
+### Step 4: Dry Run Preview
 
-Present what would be pushed:
+Run `starmynd push <path> --dry-run` via shell for each directory that has pushable entities. Show the user the combined dry-run output:
 
 ```
-PUSH PLAN
-=========
+DRY RUN PREVIEW
+================
 
 Agents (4):
-  agents/starter/morning-briefer.md -> workflow entity
-  agents/starter/writer.md -> workflow entity
-  agents/starter/researcher.md -> workflow entity
-  agents/starter/evening-reviewer.md -> workflow entity
-
-Skills (0): none with starmynd block
+  agent/morning-briefer - Morning Briefer
+  agent/writer - Content Writer
+  agent/researcher - Deep Researcher
+  agent/evening-reviewer - Evening Reviewer
 
 HTML Components (3):
-  data/html-library/email/hero-section.html -> visual KB node (email-design-library)
-  data/html-library/email/product-card.html -> visual KB node (email-design-library)
-  data/html-library/reports/executive-summary.html -> visual KB node (report-templates)
-
-Catalogs (1):
-  data/catalogs/example-catalog.json -> dataset catalog
+  Upload via: starmynd kb upload-dir --namespace <id> --directory data/html-library/
 
 Total: X entities to push
 ```
 
 ### Step 5: Confirm
 
-Ask the user: "Push X entities to workspace [slug]? (yes/no)"
+Ask the user: "Push these entities to StarMynd? (yes/no)"
 
 This is a T3 action (Recommend Only). Do not push without explicit confirmation.
 
 ### Step 6: Execute Push
 
-Tell the user to run: `starmynd push`
+Run the actual CLI commands via shell:
 
-Or for specific directories: `starmynd push agents/` or `starmynd push data/html-library/`
+```bash
+# Push entities
+starmynd push agents/
+starmynd push workflows/
+starmynd push skills/
+
+# Push KB nodes (requires namespace ID)
+starmynd kb upload-dir --namespace <id> --directory data/html-library/
+starmynd kb upload-dir --namespace <id> --directory knowledge/internal/
+```
+
+For specific files: `starmynd push agents/starter/morning-briefer.md`
 
 ### Step 7: Report Results
 
-After push, summarize what was uploaded and any errors encountered.
+Show the CLI output (created/updated/error counts). If errors occurred, show the specific error messages and suggest fixes.
+
+After successful push, suggest: "Run `starmynd pull` to sync your local .starmynd/ state."
+
+## Reference
+
+Full CLI docs: `tools/cli/sync.md`
+API docs: `tools/api/push-endpoint.md`

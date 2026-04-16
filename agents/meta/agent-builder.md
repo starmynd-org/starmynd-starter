@@ -73,7 +73,7 @@ Based on the agent's job, pick the appropriate tool keys:
 
 ### Step 5: Generate Agent File
 
-Create the agent file using this template:
+Create the agent file using this CLI-compatible template. This format is accepted by `starmynd create agent --from <file>` and `starmynd push`:
 
 ```yaml
 ---
@@ -91,15 +91,28 @@ starmynd:
 ---
 ```
 
+**CLI validation rules** (enforced by `starmynd validate`):
+- `slug` is derived from filename: lowercase, hyphens/underscores only, max 128 chars
+- `title`: required, max 255 chars
+- `type`: must be "agent"
+- `status`: active, draft, archived, or disabled
+- `tags`: max 50 tags, each max 64 chars
+- File content (body): max 500,000 chars
+
 Include all required body sections: Agent Metadata, Your Role, Trigger, Process, Output Format.
 
 ### Step 6: Update Registry
 
 Add the new agent to `agents/REGISTRY.md`.
 
-### Step 7: Deliver
+### Step 7: Validate and Deliver
 
-Show the user how to activate the agent and suggest running `/validate` to confirm conformance.
+Run `starmynd validate <file>` via shell to confirm the agent passes CLI schema checks.
+
+Show the user how to activate the agent. Suggest next steps:
+- `/validate` to run the full validation suite
+- `starmynd create agent --from <file>` to push directly to StarMynd
+- `starmynd push agents/` to push all agents at once
 
 ## Output Location
 

@@ -1,61 +1,74 @@
 # StarMynd Workspace Setup
 
-Connect this local workspace to your StarMynd account.
+Connect this local workspace to your StarMynd account using the StarMynd CLI.
 
 ## Steps
 
-### Step 1: Check Current State
+### Step 1: Check Prerequisites
 
-Read `.starmynd/config.example.yaml` to understand the configuration format.
-Check if `.starmynd/config.yaml` already exists. If it does, read it and show current connection status.
+Check if the StarMynd CLI is installed by running `starmynd --version` via shell.
 
-### Step 2: Gather Credentials
+If not installed, tell the user:
+```
+Install the StarMynd CLI first:
+  npm install -g @starmynd/cli
+```
 
-Ask the user:
-1. **Workspace slug**: What is your StarMynd workspace slug? (found in Settings > General)
-2. **API key**: What is your StarMynd API key? (found in Settings > API Keys)
+Check if `.starmynd/config.yaml` already exists. If it does, read it and show current connection status by running `starmynd status`.
+
+### Step 2: Run starmynd init
+
+Run `starmynd init` via shell. This handles the interactive setup:
+
+1. Prompts for workspace slug
+2. Prompts for API key (or Enter for OAuth browser flow)
+3. Verifies credentials against the API
+4. Creates `.starmynd/config.yaml` with workspace details
+5. Runs an initial pull to populate `.starmynd/GUIDE.md`
+6. Shows the welcome screen
+
+If the user already has their slug and API key ready, they can skip prompts:
+```bash
+starmynd init --slug my-workspace --api-key sk-their-key
+```
 
 If the user doesn't have an API key yet, explain:
-- Log into StarMynd
+- Log into StarMynd at https://app.starmynd.com
 - Go to Settings > API Keys
 - Click "Create API Key"
 - Copy the key (it's only shown once)
 
-### Step 3: Create Config
+Or they can use OAuth (just press Enter when prompted for API key), which opens a browser flow.
 
-Create `.starmynd/config.yaml` with the user's values:
+### Step 3: Verify Connection
 
-```yaml
-workspace:
-  slug: "[user's slug]"
-  id: ""
+After init completes, run `starmynd status` via shell to confirm:
+- API is reachable
+- Auth is valid
+- Workspace is connected
 
-auth:
-  method: "api-key"
-  api_key: "[user's key]"
+### Step 4: Pull Workspace State
 
-sync:
-  auto_validate: true
-  default_namespace: ""
-  exclude:
-    - "outputs/"
-    - "memory/"
-    - ".claude/"
+If init didn't auto-pull, run `starmynd pull` via shell to populate the local `.starmynd/` directory with entity YAML files and regenerate `GUIDE.md`.
+
+### Step 5: Done
+
+Confirm setup is complete. Show the user what's now available:
+
+```
+Setup complete. Your workspace is connected.
+
+.starmynd/config.yaml  - Workspace connection (gitignored)
+.starmynd/GUIDE.md     - Workspace entity summary
+
+Next steps:
+  /validate    - Check local entities against StarMynd schemas
+  /push        - Upload entities to your workspace
+  /build agent - Create your first StarMynd-conformant agent
+  /status      - Check workspace health anytime
 ```
 
-Remind the user: This file is gitignored. Their API key is safe.
+## Reference
 
-### Step 4: Verify Connection
-
-Tell the user to run `starmynd auth status` to verify the connection.
-
-### Step 5: Pull Workspace State
-
-Suggest running `starmynd pull` to populate `.starmynd/GUIDE.md` with their workspace state.
-
-### Step 6: Done
-
-Confirm setup is complete. Suggest next steps:
-- `/validate` to check local entities
-- `/push` to upload entities to StarMynd
-- `/build agent` to create their first StarMynd-conformant agent
+CLI init docs: `tools/cli/entities.md` (init section)
+CLI auth docs: `tools/cli/auth.md`

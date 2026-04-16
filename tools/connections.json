@@ -1,0 +1,38 @@
+{
+  "$schema": "https://app.starmynd.com/schemas/connections.json",
+  "_comment": "Data connection config template. Copy and fill with your values. Used by workspace data tools.",
+  "connections": {
+    "bigquery": {
+      "project_id": "",
+      "dataset": "",
+      "credentials_path": "",
+      "enabled": false
+    },
+    "google_analytics": {
+      "property_id": "",
+      "credentials_path": "",
+      "enabled": false
+    },
+    "shopify": {
+      "shop_domain": "",
+      "access_token": "",
+      "api_version": "2024-10",
+      "enabled": false
+    },
+    "meta_ads": {
+      "account_id": "",
+      "access_token": "",
+      "enabled": false
+    },
+    "google_ads": {
+      "customer_id": "",
+      "developer_token": "",
+      "credentials_path": "",
+      "enabled": false
+    },
+    "hubspot": {
+      "access_token": "",
+      "enabled": false
+    }
+  }
+}

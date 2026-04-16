@@ -55,7 +55,7 @@ Scan `skills/` for existing skills that overlap. Suggest merging if appropriate.
 
 ### Step 3: Structure
 
-Format as a playbook node:
+Format as a playbook node. This markdown format with YAML frontmatter is accepted by `starmynd kb upload --namespace agent-playbooks --file <file>`:
 
 ```yaml
 ---
@@ -87,9 +87,16 @@ starmynd:
 [Common pitfalls, edge cases, advanced usage]
 ```
 
-### Step 4: Deliver
+**CLI upload behavior:** When uploaded via `starmynd kb upload`, the YAML frontmatter is parsed as node metadata. The body becomes the node content. `render_mode: text` tells the CLI to treat this as a text KB node, not visual.
+
+### Step 4: Validate and Deliver
 
 Save to `skills/{domain}/` and suggest which agents should use this skill.
+
+Run `starmynd validate <file>` via shell to confirm schema compliance. Suggest next steps:
+- `starmynd kb upload --namespace agent-playbooks --file <path>` to upload as a KB playbook node
+- `starmynd push skills/` to push as a skill entity
+- `/validate` to check all entities at once
 
 ## Output Location
 

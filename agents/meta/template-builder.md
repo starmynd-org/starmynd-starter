@@ -91,7 +91,33 @@ And every item in `placeholders`:
 
 Save to `data/html-library/{category}/{component-name}.html`.
 
-Tell the user they can preview locally by opening the HTML file in a browser, or use `starmynd preview {file}` for responsive preview.
+**CLI-compatible format:** The HTML comment YAML at the top is parsed by `starmynd kb upload` when uploading visual nodes. The CLI reads:
+- `title` as the node title
+- `component_type` as the visual node component type
+- `render_mode: visual` tells the CLI to store `html_content`
+- `namespace` determines which KB namespace to upload to
+- `placeholders` is stored in node metadata for agent rendering
+
+**Preview with CLI:**
+```bash
+# Simple preview
+starmynd kb preview --file data/html-library/{category}/{component-name}.html
+
+# Responsive preview (600px desktop + 375px mobile)
+starmynd kb preview --file data/html-library/{category}/{component-name}.html --responsive
+
+# Or the shorthand
+starmynd preview data/html-library/{category}/{component-name}.html --responsive
+```
+
+**Upload to StarMynd:**
+```bash
+# Single component
+starmynd kb upload --namespace <namespace-id> --file data/html-library/{category}/{component-name}.html
+
+# Entire library directory
+starmynd kb upload-dir --namespace <namespace-id> --directory data/html-library/
+```
 
 ## Design System Defaults
 

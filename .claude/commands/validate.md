@@ -1,86 +1,74 @@
 # Validate StarMynd Entities
 
-Check all local entities against StarMynd schemas. Report errors with file path and specific issue.
+Check all local entities against StarMynd schemas using the CLI validator.
 
 ## Steps
 
-### Step 1: Load Schemas
+### Step 1: Run CLI Validation
 
-Read `.claude/rules/starmynd/entity-schemas.md` for required fields per entity type.
-Read `.claude/rules/starmynd/conformance.md` for must-follow patterns.
-Read `.claude/rules/starmynd/naming.md` for naming conventions.
+Run `starmynd validate .` via shell. This scans all .yaml, .yml, and .md files in the workspace and validates against the StarMynd schema rules:
 
-### Step 2: Validate Agents
+- `slug`: lowercase alphanumeric with hyphens/underscores, max 128 chars
+- `title`: required, max 255 chars
+- `type`: one of agent, workflow, skill, rule, knowledge
+- `status`: one of active, draft, archived, disabled
+- `tags`: max 50 tags, each max 64 chars
+- `content`: max 500,000 chars
+- `components`: valid component_type and non-empty content
 
-Scan `agents/` for all .md files (excluding REGISTRY.md and CLAUDE.md). For each:
-- Check YAML frontmatter has `title`, `type`, `status`, `created`, `tags`
+If the CLI reports all files valid, move to Step 2 for deeper checks.
+If errors are found, report them immediately with file paths and specific fixes.
+
+### Step 2: Extended Local Validation
+
+The CLI checks schema basics. Additionally validate these StarMynd-specific rules by reading the files directly:
+
+**Agents** (scan `agents/` for .md files, excluding REGISTRY.md):
 - Check `starmynd` block exists with `entity_type`, `persona`, `model`, `tools`, `domains`
-- Check `tools` values are from the approved list
-- Check `domains` values are from the approved list
 - Check body includes required sections: Agent Metadata, Your Role, Trigger, Process
 - Check file is under 300 lines
-- Check file name follows naming conventions
 
-### Step 3: Validate Workflows
-
-Scan `workflows/` for all .md files. For each:
-- Check frontmatter and `starmynd` block
-- Check `steps` array exists with at least 1 step
+**Workflows** (scan `workflows/` for .md files):
+- Check `starmynd.steps` array has at least 1 step
 - Each step has: `name`, `agent`, `action`, `timeout_minutes`, `on_failure`
-- Step names are unique and kebab-case
 - Referenced agents exist in `agents/`
-- If `trigger: scheduled`, check `schedule` is set
 
-### Step 4: Validate Skills
+**Skills** (scan `skills/` for .md files):
+- Check `starmynd.entity_type` is "playbook", `node_type` is "playbook", `render_mode` is "text"
+- Check body includes: When to Use, Technique, Examples sections
 
-Scan `skills/` for all .md files. For each:
-- Check frontmatter and `starmynd` block
-- Check `entity_type` is "playbook", `node_type` is "playbook", `render_mode` is "text"
-- Check `namespace` is set
-- Check body includes: When to Use, Technique, Examples
-
-### Step 5: Validate HTML Components
-
-Scan `data/html-library/` for all .html files. For each:
-- Check HTML comment frontmatter exists with all required fields
-- Check `component_type` is valid
-- Check `render_mode` is "visual"
-- Extract all `{{TOKEN}}` patterns from HTML body
-- Verify every token appears in `placeholders` list
-- Verify every `placeholders` item appears in HTML body
+**HTML Components** (scan `data/html-library/` for .html files):
+- Check HTML comment frontmatter exists
+- Check every `{{TOKEN}}` in the HTML appears in `placeholders` list and vice versa
 - Check CSS is inline
 
-### Step 6: Validate Data Catalogs
+**Catalogs** (scan `data/catalogs/` for .json files):
+- Check `catalog_id`, `name`, `metrics` array
+- Each metric has: `key`, `label`, `format`, `polarity`, `aggregation`
 
-Scan `data/catalogs/` for all .json files. For each:
-- Check required fields: `catalog_id`, `name`, `description`, `namespace`
-- Check `metrics` array has at least 1 metric
-- Each metric has: `key`, `label`, `format`, `polarity`, `aggregation`, `description`
-- Check `format` is valid (number, currency, percent, duration)
-- Check metric keys are snake_case
-
-### Step 7: Validate Targets
-
-Scan `data/targets/` for all .json files. For each:
-- Check required fields: `target_id`, `name`, `catalog_id`, `period`, `targets`
+**Targets** (scan `data/targets/` for .json files):
 - Check `catalog_id` references an existing catalog
-- Each target metric has: `metric_key`, `value`, `direction`
-- Check referenced `metric_key` exists in linked catalog
+- Each target metric references an existing metric key
 
-### Step 8: Report
+### Step 3: Optional Remote Validation
 
-Present results as a validation report:
+If the user wants extra confidence, run `starmynd validate . --remote` via shell. This sends entities to the StarMynd API for server-side validation.
+
+### Step 4: Report
+
+Present results:
 
 ```
 VALIDATION REPORT
 =================
 
-Agents:      X valid, Y errors
-Workflows:   X valid, Y errors
-Skills:      X valid, Y errors
-HTML:        X valid, Y errors
-Catalogs:    X valid, Y errors
-Targets:     X valid, Y errors
+CLI Schema:   X files checked, Y errors
+Agents:       X valid, Y errors
+Workflows:    X valid, Y errors
+Skills:       X valid, Y errors
+HTML:         X valid, Y errors
+Catalogs:     X valid, Y errors
+Targets:      X valid, Y errors
 
 ERRORS:
 - agents/starter/writer.md: missing starmynd.tools
@@ -90,4 +78,10 @@ TOTAL: X entities valid, Y errors found
 ```
 
 If no errors: "All entities valid. Ready to push with `/push`."
-If errors: List each error with file path and specific fix needed.
+If errors: List each error with file path, field, and specific fix needed.
+
+## Reference
+
+Full CLI docs: `tools/cli/entities.md`
+Schema rules: `.claude/rules/starmynd/entity-schemas.md`
+Conformance rules: `.claude/rules/starmynd/conformance.md`

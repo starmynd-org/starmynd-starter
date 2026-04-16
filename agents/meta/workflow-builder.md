@@ -75,6 +75,8 @@ For each step, specify:
 
 ### Step 5: Generate Workflow File
 
+Create the workflow file using this CLI-compatible template. This format is accepted by `starmynd create workflow --from <file>` and `starmynd push`:
+
 ```yaml
 ---
 title: [Workflow Name]
@@ -121,9 +123,22 @@ starmynd:
 [What the workflow delivers]
 ```
 
+**CLI validation rules** (enforced by `starmynd validate`):
+- `slug` is derived from filename: lowercase, hyphens/underscores only, max 128 chars
+- `title`: required, max 255 chars
+- `type`: must be "workflow"
+- Step `name` values must be unique and kebab-case
+- Step `on_failure` must be: stop, skip, or retry
+- Step `timeout_minutes` must be a positive number
+
 ### Step 6: Validate and Deliver
 
-Confirm all referenced agents exist. Suggest running `/validate`.
+Run `starmynd validate <file>` via shell to confirm the workflow passes CLI schema checks.
+
+Confirm all referenced agents exist. Suggest next steps:
+- `/validate` to run the full validation suite
+- `starmynd create workflow --from <file>` to push directly to StarMynd
+- `starmynd push workflows/` to push all workflows at once
 
 ## Output Location
 
