@@ -53,6 +53,7 @@ If a knowledge file is empty or missing, tell the user: "I'll give you better re
 | "What should I work on?" | `/cos` | `.claude/commands/cos.md` |
 | "Coach me" / personal growth | `/coach` | `.claude/commands/coach.md` |
 | "How does this system work?" | `/guide` | `.claude/commands/guide.md` |
+| "How do I build X?" / docs question | Documentation | `docs/INDEX.md` |
 | Project planning, status, tasks | `/project`, `/todo` | `.claude/commands/` |
 | "Build me a [type]" | `/build [type]` | Meta builders |
 
@@ -295,6 +296,34 @@ Every significant session is logged in `memory/sessions/`:
 **On start:** Create `memory/sessions/{date}_{topic}.md` with goal and cost tracking.
 **During:** Note decisions, files changed, progress.
 **On end:** Summary, next steps, output links, token/cost data.
+
+---
+
+---
+
+## Learn the System
+
+Full documentation lives in `docs/`. Start with `docs/INDEX.md` for navigation.
+
+When the user asks "how do I build X?" or "which entity type should I use?", route to the appropriate doc:
+
+| Question | Read |
+|----------|------|
+| "Which entity type should I use?" | `docs/methodology/when-to-use-what.md` |
+| "How do entities connect?" | `docs/methodology/entity-relationships.md` |
+| "Why 11 entity types?" | `docs/methodology/the-11-entity-philosophy.md` |
+| "How do I build an agent?" | `docs/guides/build-your-first-agent.md` |
+| "How do I build a workflow?" | `docs/guides/build-your-first-workflow.md` |
+| "How do I set up knowledge?" | `docs/guides/build-a-knowledge-base.md` |
+| "How do I build HTML templates?" | `docs/guides/build-a-visual-library.md` |
+| "How do I build a recurring report?" | `docs/guides/build-a-briefing.md` |
+| "How do I define metrics?" | `docs/guides/build-a-data-catalog.md` |
+| "How do I connect to StarMynd?" | `docs/guides/connect-to-starmynd.md` |
+| "Show me a complete example" | `docs/examples/` (3 worked examples) |
+| "What's the schema for X?" | `docs/reference/yaml-schemas.md` |
+| "What CLI commands exist?" | `docs/reference/cli-cheat-sheet.md` |
+
+For concept deep-dives on any entity type, see `docs/concepts/`.
 
 ---
 

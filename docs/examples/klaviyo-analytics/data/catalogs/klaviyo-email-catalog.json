@@ -1,0 +1,103 @@
+{
+  "catalog_id": "klaviyo-email",
+  "name": "Klaviyo Email Performance",
+  "description": "Email marketing metrics from Klaviyo for campaign and flow analysis",
+  "namespace": "workspace-default",
+  "metrics": [
+    {
+      "key": "sent",
+      "label": "Emails Sent",
+      "format": "number",
+      "polarity": "positive_good",
+      "aggregation": "sum",
+      "description": "Total emails sent (Received Email events in Klaviyo)"
+    },
+    {
+      "key": "opens",
+      "label": "Opens",
+      "format": "number",
+      "polarity": "positive_good",
+      "aggregation": "sum",
+      "description": "Total email opens (note: inflated by Apple Mail Privacy Protection)"
+    },
+    {
+      "key": "clicks",
+      "label": "Clicks",
+      "format": "number",
+      "polarity": "positive_good",
+      "aggregation": "sum",
+      "description": "Total email link clicks, most reliable engagement signal"
+    },
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "format": "currency",
+      "polarity": "positive_good",
+      "aggregation": "sum",
+      "description": "Revenue attributed to Klaviyo campaigns and flows (last-touch, 5-day window)"
+    },
+    {
+      "key": "orders",
+      "label": "Orders",
+      "format": "number",
+      "polarity": "positive_good",
+      "aggregation": "sum",
+      "description": "Orders attributed to Klaviyo email touchpoints"
+    },
+    {
+      "key": "bounces",
+      "label": "Bounces",
+      "format": "number",
+      "polarity": "negative_good",
+      "aggregation": "sum",
+      "description": "Total email bounces (hard and soft combined)"
+    },
+    {
+      "key": "open_rate",
+      "label": "Open Rate",
+      "format": "percent",
+      "polarity": "positive_good",
+      "aggregation": "avg",
+      "description": "Percentage of sent emails opened (unreliable due to Apple MPP)"
+    },
+    {
+      "key": "click_rate",
+      "label": "Click Rate",
+      "format": "percent",
+      "polarity": "positive_good",
+      "aggregation": "avg",
+      "description": "Percentage of sent emails clicked, primary engagement KPI"
+    }
+  ],
+  "dimensions": [
+    {
+      "key": "date",
+      "label": "Date",
+      "type": "temporal"
+    },
+    {
+      "key": "campaign",
+      "label": "Campaign",
+      "type": "categorical"
+    },
+    {
+      "key": "klaviyo_type",
+      "label": "Type",
+      "type": "categorical",
+      "values": ["campaign", "flow"]
+    }
+  ],
+  "driver_trees": [
+    {
+      "id": "email-funnel",
+      "name": "Email Funnel",
+      "description": "Email delivery and engagement funnel from send to revenue",
+      "nodes": [
+        { "metric_key": "sent", "children": ["opens", "bounces"] },
+        { "metric_key": "opens", "children": ["clicks"] },
+        { "metric_key": "clicks", "children": ["orders"] },
+        { "metric_key": "orders", "children": ["revenue"] }
+      ]
+    }
+  ]
+}

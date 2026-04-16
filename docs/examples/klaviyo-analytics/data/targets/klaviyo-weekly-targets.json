@@ -1,0 +1,23 @@
+{
+  "target_id": "klaviyo-weekly",
+  "name": "Klaviyo Weekly Targets",
+  "catalog_id": "klaviyo-email",
+  "period": "weekly",
+  "targets": [
+    {
+      "metric_key": "click_rate",
+      "value": 2.5,
+      "direction": "above"
+    },
+    {
+      "metric_key": "revenue",
+      "value": 5000,
+      "direction": "above"
+    },
+    {
+      "metric_key": "bounces",
+      "value": 3.0,
+      "direction": "below"
+    }
+  ]
+}
