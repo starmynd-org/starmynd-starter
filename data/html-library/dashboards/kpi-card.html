@@ -1,0 +1,16 @@
+<!--
+title: KPI Card
+component_type: snippet
+render_mode: visual
+namespace: dashboard-components
+tags: [dashboard, kpi, card, metric]
+placeholders: [METRIC_LABEL, METRIC_VALUE, CHANGE_VALUE, CHANGE_DIRECTION, PERIOD_LABEL]
+-->
+<div class="kpi-card" style="background: #FFFFFF; border-radius: 12px; padding: 20px; border: 1px solid #E2E8F0; font-family: Arial, sans-serif; min-width: 200px;">
+  <div style="font-size: 12px; color: #718096; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">{{METRIC_LABEL}}</div>
+  <div style="font-size: 32px; font-weight: 800; color: #0C2340; margin-bottom: 4px;">{{METRIC_VALUE}}</div>
+  <div style="font-size: 14px;">
+    <span style="font-weight: 600; color: {{CHANGE_DIRECTION}};">{{CHANGE_VALUE}}</span>
+    <span style="color: #A0AEC0; margin-left: 4px;">{{PERIOD_LABEL}}</span>
+  </div>
+</div>

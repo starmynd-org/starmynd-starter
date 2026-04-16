@@ -1,0 +1,74 @@
+<!--
+title: Executive Summary Report
+component_type: template
+render_mode: visual
+namespace: report-templates
+tags: [report, executive, summary, kpi]
+placeholders: [REPORT_TITLE, REPORT_DATE, PERIOD, SUMMARY_TEXT, KPI_1_LABEL, KPI_1_VALUE, KPI_1_CHANGE, KPI_2_LABEL, KPI_2_VALUE, KPI_2_CHANGE, KPI_3_LABEL, KPI_3_VALUE, KPI_3_CHANGE, KPI_4_LABEL, KPI_4_VALUE, KPI_4_CHANGE, KEY_FINDINGS, RECOMMENDATIONS]
+-->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; margin: 0; padding: 0; background: #F7FAFC; }
+  .report { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+  .header { text-align: center; margin-bottom: 32px; }
+  .header h1 { font-size: 24px; color: #0C2340; margin: 0 0 8px 0; }
+  .header .meta { font-size: 14px; color: #718096; }
+  .summary { background: #EBF4FF; border-radius: 12px; padding: 20px; margin-bottom: 32px; }
+  .summary p { font-size: 15px; color: #1B3A5F; line-height: 1.6; margin: 0; }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .kpi-card { background: #FFFFFF; border-radius: 12px; padding: 20px; border: 1px solid #E2E8F0; }
+  .kpi-card .label { font-size: 13px; color: #718096; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-card .value { font-size: 28px; font-weight: 800; color: #0C2340; margin: 0 0 4px 0; }
+  .kpi-card .change { font-size: 14px; font-weight: 600; }
+  .kpi-card .change.positive { color: #0D9488; }
+  .kpi-card .change.negative { color: #DC2626; }
+  .section { margin-bottom: 24px; }
+  .section h2 { font-size: 18px; color: #0C2340; margin: 0 0 12px 0; }
+  .section-content { background: #FFFFFF; border-radius: 12px; padding: 20px; border: 1px solid #E2E8F0; }
+  .section-content p, .section-content ul { font-size: 14px; color: #4A5568; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="report">
+  <div class="header">
+    <h1>{{REPORT_TITLE}}</h1>
+    <div class="meta">{{REPORT_DATE}} | {{PERIOD}}</div>
+  </div>
+  <div class="summary">
+    <p>{{SUMMARY_TEXT}}</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="label">{{KPI_1_LABEL}}</div>
+      <div class="value">{{KPI_1_VALUE}}</div>
+      <div class="change">{{KPI_1_CHANGE}}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">{{KPI_2_LABEL}}</div>
+      <div class="value">{{KPI_2_VALUE}}</div>
+      <div class="change">{{KPI_2_CHANGE}}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">{{KPI_3_LABEL}}</div>
+      <div class="value">{{KPI_3_VALUE}}</div>
+      <div class="change">{{KPI_3_CHANGE}}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">{{KPI_4_LABEL}}</div>
+      <div class="value">{{KPI_4_VALUE}}</div>
+      <div class="change">{{KPI_4_CHANGE}}</div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>Key Findings</h2>
+    <div class="section-content">{{KEY_FINDINGS}}</div>
+  </div>
+  <div class="section">
+    <h2>Recommendations</h2>
+    <div class="section-content">{{RECOMMENDATIONS}}</div>
+  </div>
+</div>
+</body>
+</html>

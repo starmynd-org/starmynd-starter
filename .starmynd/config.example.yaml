@@ -1,0 +1,19 @@
+# StarMynd Workspace Configuration
+# Copy this to config.yaml and fill in your values.
+# Run `starmynd init` to set this up interactively.
+
+workspace:
+  slug: ""          # Your workspace slug (e.g., "my-company")
+  id: ""            # Workspace UUID (auto-filled by starmynd pull)
+
+auth:
+  method: "api-key" # "api-key" or "oauth"
+  api_key: ""       # Your StarMynd API key
+
+sync:
+  auto_validate: true       # Validate before push
+  default_namespace: ""     # Default KB namespace for knowledge uploads
+  exclude:
+    - "outputs/"
+    - "memory/"
+    - ".claude/"

@@ -1,0 +1,38 @@
+{
+  "catalog_id": "example-metrics",
+  "name": "Example Metrics Catalog",
+  "description": "Sample catalog showing the required format for StarMynd dataset catalogs.",
+  "namespace": "default",
+  "metrics": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "format": "currency",
+      "polarity": "positive_good",
+      "aggregation": "sum",
+      "description": "Total revenue from all sources"
+    },
+    {
+      "key": "conversion_rate",
+      "label": "Conversion Rate",
+      "format": "percent",
+      "polarity": "positive_good",
+      "aggregation": "avg",
+      "description": "Percentage of visitors who complete a purchase"
+    }
+  ],
+  "dimensions": [
+    {
+      "key": "channel",
+      "label": "Channel",
+      "type": "categorical",
+      "values": ["organic", "paid", "email", "social", "direct"]
+    },
+    {
+      "key": "date",
+      "label": "Date",
+      "type": "temporal",
+      "grain": "day"
+    }
+  ]
+}

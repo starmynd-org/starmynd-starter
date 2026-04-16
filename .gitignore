@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+*.key
+credentials.*
+
+# StarMynd local config (contains API keys)
+.starmynd/config.yaml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Temp
+*.tmp
+*.bak

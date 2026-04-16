@@ -1,0 +1,57 @@
+<!--
+title: Hero Section
+component_type: section
+render_mode: visual
+namespace: email-design-library
+tags: [email, hero, promotional]
+placeholders: [HEADLINE, SUBHEADLINE, CTA_TEXT, CTA_URL, HERO_IMAGE_URL, BG_COLOR]
+-->
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .hero-section {
+    background-color: {{BG_COLOR}};
+    text-align: center;
+    padding: 40px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .hero-section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .hero-section h1 {
+    font-size: 28px;
+    color: #0C2340;
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+  }
+  .hero-section p {
+    font-size: 16px;
+    color: #4A5568;
+    margin: 0 0 24px 0;
+    line-height: 1.5;
+  }
+  .hero-section .btn {
+    display: inline-block;
+    background-color: #0C2340;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="hero-section">
+  <img src="{{HERO_IMAGE_URL}}" alt="Hero" />
+  <h1>{{HEADLINE}}</h1>
+  <p>{{SUBHEADLINE}}</p>
+  <a href="{{CTA_URL}}" class="btn">{{CTA_TEXT}}</a>
+</div>
+</body>
+</html>
