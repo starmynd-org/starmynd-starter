@@ -1,6 +1,7 @@
 ---
 title: Project Plan
-type: project
+type: knowledge
+slug: project-plan-template
 status: draft
 created: YYYY-MM-DD
 tags: [project]

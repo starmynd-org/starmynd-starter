@@ -1,3 +1,11 @@
+---
+title: "The Librarian Pattern"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [guides, knowledge-graphs, patterns]
+---
+
 # The Librarian Pattern
 
 Use the knowledge graph's built-in chat interface to build, edit, and explore content within each namespace.

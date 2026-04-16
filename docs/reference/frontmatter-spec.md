@@ -1,3 +1,11 @@
+---
+title: "Frontmatter Specification"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [reference, frontmatter, yaml]
+---
+
 # Frontmatter Specification
 
 Quick reference for required fields per entity type.

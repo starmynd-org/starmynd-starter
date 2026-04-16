@@ -1,3 +1,11 @@
+---
+title: "Outputs"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [concepts, outputs]
+---
+
 # Outputs
 
 ## What It Is

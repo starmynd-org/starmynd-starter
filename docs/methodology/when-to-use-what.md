@@ -1,3 +1,11 @@
+---
+title: "When to Use What: Entity Decision Trees"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [methodology, decision-trees, entities]
+---
+
 # When to Use What: Entity Decision Trees
 
 The 11-entity system gives every concern its own namespace. These decision trees help you (and Claude Code) pick the right entity type for any task.

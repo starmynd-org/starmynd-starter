@@ -1,3 +1,11 @@
+---
+title: "starmynd auth"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, cli, auth]
+---
+
 # starmynd auth
 
 Manage authentication with your StarMynd workspace.

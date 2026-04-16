@@ -1,6 +1,7 @@
 ---
 title: Ideal Customer Profile
 type: knowledge
+slug: example-ideal-customer
 status: active
 created: 2026-04-16
 tags: [customer, icp, marketing, strategy]

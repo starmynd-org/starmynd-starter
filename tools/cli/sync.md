@@ -1,3 +1,11 @@
+---
+title: "starmynd pull / push / diff"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, cli, sync]
+---
+
 # starmynd pull / push / diff
 
 Sync local workspace state with StarMynd.

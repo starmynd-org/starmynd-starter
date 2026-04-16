@@ -1,3 +1,12 @@
+---
+title: "StarMynd CLI Tools"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, cli, reference]
+slug: tools-claude-md
+---
+
 # StarMynd CLI Tools
 
 These are the tools available via the StarMynd CLI (`@starmynd/cli`).

@@ -1,3 +1,11 @@
+---
+title: "Build Your First Agent"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [guides, agents, getting-started]
+---
+
 # Build Your First Agent
 
 Build a complete AI agent with a defined role, tools, and domains. Validate it against StarMynd schemas and push it to your workspace.

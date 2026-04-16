@@ -1,6 +1,7 @@
 ---
 title: Project Tasks
-type: project
+type: knowledge
+slug: project-tasks-template
 status: active
 created: YYYY-MM-DD
 tags: [project, tasks]

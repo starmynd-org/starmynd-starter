@@ -1,3 +1,11 @@
+---
+title: "The 11-Entity Philosophy: Why This Architecture"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [methodology, entities, philosophy]
+---
+
 # The 11-Entity Philosophy: Why This Architecture
 
 The StarMynd workspace uses exactly 11 entity types. Not 5. Not 20. This document explains why.

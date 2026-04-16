@@ -1,3 +1,12 @@
+---
+title: "Example: Email Production Pipeline"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [examples, workflows, email]
+slug: example-email-pipeline-readme
+---
+
 # Example: Email Production Pipeline
 
 ## What This Demonstrates

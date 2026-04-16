@@ -1,3 +1,11 @@
+---
+title: "POST /api/cli/push"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, api, push]
+---
+
 # POST /api/cli/push
 
 Batch create or update entities. Used by `starmynd push` and `starmynd create`.

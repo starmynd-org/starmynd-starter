@@ -1,3 +1,11 @@
+---
+title: "Progressive Complexity: From Day 1 to Power User"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [methodology, onboarding, progressive]
+---
+
 # Progressive Complexity: From Day 1 to Power User
 
 You don't need to understand all 11 entity types on Day 1. The system is designed to deliver value immediately and grow with you.

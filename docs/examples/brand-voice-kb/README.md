@@ -1,3 +1,12 @@
+---
+title: "Example: Brand Voice Knowledge Base"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [examples, knowledge, brand-voice]
+slug: example-brand-voice-readme
+---
+
 # Example: Brand Voice Knowledge Base
 
 ## What This Demonstrates

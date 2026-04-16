@@ -1,3 +1,11 @@
+---
+title: "Build a Knowledge Base (Text KB)"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [guides, knowledge]
+---
+
 # Build a Knowledge Base (Text KB)
 
 Build text knowledge files that agents read automatically before producing output. The more knowledge you add, the smarter every agent becomes.

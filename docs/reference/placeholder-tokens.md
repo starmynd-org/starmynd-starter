@@ -1,3 +1,11 @@
+---
+title: "Placeholder Token System"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [reference, templates, tokens]
+---
+
 # Placeholder Token System
 
 The `{{TOKEN}}` system for HTML visual KB components.

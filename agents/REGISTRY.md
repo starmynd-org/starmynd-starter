@@ -1,6 +1,7 @@
 ---
 title: Agent Registry
-type: registry
+type: knowledge
+slug: agent-registry
 status: active
 created: 2026-04-16
 ---

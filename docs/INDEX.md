@@ -1,3 +1,12 @@
+---
+title: "StarMynd Starter Documentation"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [index, documentation]
+slug: docs-index
+---
+
 # StarMynd Starter Documentation
 
 Your guide to building with the 11-entity AI command center.

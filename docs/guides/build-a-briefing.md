@@ -1,3 +1,11 @@
+---
+title: "Build a Briefing"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [guides, briefings, workflows]
+---
+
 # Build a Briefing
 
 Build a scheduled analysis workflow that queries data, compares periods, and produces an executive report.

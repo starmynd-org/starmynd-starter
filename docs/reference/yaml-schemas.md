@@ -1,3 +1,11 @@
+---
+title: "YAML Schema Reference"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [reference, yaml, schemas]
+---
+
 # YAML Schema Reference
 
 Complete schemas for every entity type that can be pushed to StarMynd. These schemas are enforced by `starmynd validate`.

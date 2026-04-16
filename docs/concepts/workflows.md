@@ -1,3 +1,11 @@
+---
+title: "Workflows"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [concepts, workflows]
+---
+
 # Workflows
 
 ## What It Is

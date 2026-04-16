@@ -1,3 +1,11 @@
+---
+title: "Commands"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [concepts, commands]
+---
+
 # Commands
 
 ## What It Is

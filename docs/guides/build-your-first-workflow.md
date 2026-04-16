@@ -1,3 +1,11 @@
+---
+title: "Build Your First Workflow"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [guides, workflows, getting-started]
+---
+
 # Build Your First Workflow
 
 Build a multi-step pipeline that orchestrates agents in sequence. Each step passes data to the next with error handling.

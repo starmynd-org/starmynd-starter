@@ -1,3 +1,11 @@
+---
+title: "starmynd create / list / get / validate / preview / init / status"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, cli, entities]
+---
+
 # starmynd create / list / get / validate / preview / init / status
 
 Entity CRUD, validation, preview, workspace init, and status commands.

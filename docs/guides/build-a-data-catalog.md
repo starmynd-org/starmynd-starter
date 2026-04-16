@@ -1,3 +1,11 @@
+---
+title: "Build a Data Catalog"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [guides, data-catalogs]
+---
+
 # Build a Data Catalog
 
 Define metrics, dimensions, and driver trees as structured JSON. Catalogs power KYN dashboards and briefing workflows.

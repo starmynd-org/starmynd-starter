@@ -1,3 +1,12 @@
+---
+title: "Example: Klaviyo Email Analytics"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [examples, workflows, analytics]
+slug: example-klaviyo-analytics-readme
+---
+
 # Example: Klaviyo Email Analytics
 
 ## What This Demonstrates

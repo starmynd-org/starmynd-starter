@@ -1,3 +1,11 @@
+---
+title: "Build a Visual Library (Visual KB)"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [guides, visual, html]
+---
+
 # Build a Visual Library (Visual KB)
 
 Build reusable HTML components with placeholder tokens for emails, reports, and dashboards. These become visual nodes in StarMynd's knowledge graph.

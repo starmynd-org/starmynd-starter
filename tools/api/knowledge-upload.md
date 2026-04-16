@@ -1,3 +1,11 @@
+---
+title: "POST /api/knowledge/upload"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, api, knowledge, upload]
+---
+
 # POST /api/knowledge/upload
 
 Bulk upload knowledge graph nodes. Used by `starmynd kb upload` and `starmynd kb upload-dir`.

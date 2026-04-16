@@ -1,3 +1,11 @@
+---
+title: "Briefings"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [concepts, briefings]
+---
+
 # Briefings
 
 ## What It Is

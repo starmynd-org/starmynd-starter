@@ -1,3 +1,11 @@
+---
+title: "starmynd kb"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, cli, knowledge]
+---
+
 # starmynd kb
 
 Knowledge base operations: upload, bulk upload, export, preview, diff, and list.

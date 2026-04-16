@@ -1,3 +1,11 @@
+---
+title: "Data Catalogs"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [concepts, data-catalogs]
+---
+
 # Data Catalogs
 
 ## What It Is

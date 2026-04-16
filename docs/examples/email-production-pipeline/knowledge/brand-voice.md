@@ -1,6 +1,7 @@
 ---
 title: Drift Brand Voice
 type: knowledge
+slug: example-email-brand-voice
 status: active
 created: 2026-04-16
 tags: [brand, drift, fragrance, voice]

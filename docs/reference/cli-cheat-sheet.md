@@ -1,3 +1,11 @@
+---
+title: "CLI Cheat Sheet"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [reference, cli, commands]
+---
+
 # CLI Cheat Sheet
 
 Quick reference for all `@starmynd/cli` commands.

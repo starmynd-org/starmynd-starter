@@ -1,6 +1,7 @@
 ---
 title: Brand Voice Guide
 type: knowledge
+slug: example-brand-voice
 status: active
 created: 2026-04-16
 tags: [brand, voice, content, strategy]

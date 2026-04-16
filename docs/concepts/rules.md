@@ -1,3 +1,11 @@
+---
+title: "Rules"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [concepts, rules]
+---
+
 # Rules
 
 ## What It Is

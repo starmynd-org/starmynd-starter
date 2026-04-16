@@ -1,3 +1,11 @@
+---
+title: "POST /api/cli/pull"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, api, pull]
+---
+
 # POST /api/cli/pull
 
 Download full workspace state as JSON. Used by `starmynd pull`.

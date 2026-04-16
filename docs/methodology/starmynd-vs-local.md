@@ -1,3 +1,11 @@
+---
+title: "StarMynd vs Local: What Uploads and What Stays"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [methodology, comparison, architecture]
+---
+
 # StarMynd vs Local: What Uploads and What Stays
 
 Your local workspace is the **development environment**. StarMynd is the **production platform**. You build and test locally with Claude Code, then push validated entities to StarMynd where they become live.

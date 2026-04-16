@@ -1,3 +1,12 @@
+---
+title: "StarMynd Starter Workspace"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [readme, getting-started]
+slug: readme
+---
+
 # StarMynd Starter Workspace
 
 **Build your AI workforce locally. Push it to StarMynd when ready.**

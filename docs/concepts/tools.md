@@ -1,3 +1,11 @@
+---
+title: "Tools"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [concepts, tools]
+---
+
 # Tools
 
 ## What It Is

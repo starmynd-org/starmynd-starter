@@ -1,3 +1,11 @@
+---
+title: "Connect to StarMynd"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [guides, cli, sync]
+---
+
 # Connect to StarMynd
 
 The complete workflow: install the CLI, authenticate, initialize your workspace, and push your first entities.

@@ -1,3 +1,11 @@
+---
+title: "Entity Relationships: How the 11 Types Connect"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [methodology, entities, architecture]
+---
+
 # Entity Relationships: How the 11 Types Connect
 
 The 11 entity types form an interconnected system. Understanding how they relate is key to building effectively.

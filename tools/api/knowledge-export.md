@@ -1,3 +1,11 @@
+---
+title: "GET /api/knowledge/export"
+type: knowledge
+status: active
+created: 2026-04-16
+tags: [tools, api, knowledge, export]
+---
+
 # GET /api/knowledge/export
 
 Export a namespace as a ZIP file. Used by `starmynd kb pull`.
