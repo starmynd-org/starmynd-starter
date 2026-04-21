@@ -17,6 +17,8 @@ This is a template repository for local development with Claude Code. It mirrors
 
 ## Get Started (Under 2 Minutes)
 
+**Prerequisites:** [Node.js 18+](https://nodejs.org) and [Claude Code](https://claude.ai/code) installed.
+
 ### 1. Clone and install the CLI
 
 ```bash

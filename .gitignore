@@ -13,6 +13,9 @@ Thumbs.db
 
 # Node
 node_modules/
+coverage/
+dist/
+build/
 
 # IDE
 .vscode/
