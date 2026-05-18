@@ -22,7 +22,7 @@ The complete workflow: install the CLI, authenticate, initialize your workspace,
 ### 1. Install the CLI
 
 ```bash
-npm install -g @starmynd/cli
+npm install -g @starmynd1/cli
 ```
 
 Verify installation:

@@ -24,7 +24,7 @@ This is a template repository for local development with Claude Code. It mirrors
 ```bash
 git clone https://github.com/starmynd-org/starmynd-starter my-workspace
 cd my-workspace
-npm install -g @starmynd/cli
+npm install -g @starmynd1/cli
 ```
 
 ### 2. Connect your workspace
@@ -251,7 +251,7 @@ starmynd-starter/
 No. You can use this entirely locally with Claude Code. StarMynd adds cloud execution, team collaboration, and dashboards.
 
 **How do I install the CLI?**
-`npm install -g @starmynd/cli`. Then `starmynd init` to connect.
+`npm install -g @starmynd1/cli`. Then `starmynd init` to connect.
 
 **What's the HTML component library?**
 Pre-built, reusable HTML templates with placeholder tokens. Agents assemble them into polished emails, reports, and dashboards. When pushed to StarMynd, they become Visual KB nodes. Preview with `starmynd preview <file> --responsive`.

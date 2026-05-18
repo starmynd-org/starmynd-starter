@@ -78,7 +78,7 @@ On every session start, check if `.starmynd/config.yaml` exists.
 ```
 No StarMynd connection detected. You can work locally, or connect with:
   /setup    (guided wizard)
-  or: npm install -g @starmynd/cli && starmynd init
+  or: npm install -g @starmynd1/cli && starmynd init
 ```
 
 **If it exists but `last_pull` is empty:** Config created but never pulled. Suggest:
@@ -94,7 +94,7 @@ This check is silent after the first connection. Do not nag on every session.
 
 ## StarMynd Integration
 
-This workspace is a **local emulator** for StarMynd. You build and validate entities locally, then push them to your StarMynd workspace via the CLI (`@starmynd/cli`).
+This workspace is a **local emulator** for StarMynd. You build and validate entities locally, then push them to your StarMynd workspace via the CLI (`@starmynd1/cli`).
 
 ### CLI Reference
 

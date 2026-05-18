@@ -11,7 +11,7 @@ Check if the StarMynd CLI is installed by running `starmynd --version` via shell
 If not installed, tell the user:
 ```
 Install the StarMynd CLI first:
-  npm install -g @starmynd/cli
+  npm install -g @starmynd1/cli
 ```
 
 Check if `.starmynd/config.yaml` already exists. If it does, read it and show current connection status by running `starmynd status`.

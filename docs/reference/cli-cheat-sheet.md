@@ -8,14 +8,14 @@ tags: [reference, cli, commands]
 
 # CLI Cheat Sheet
 
-Quick reference for all `@starmynd/cli` commands.
+Quick reference for all `@starmynd1/cli` commands.
 
 ---
 
 ## Installation
 
 ```bash
-npm install -g @starmynd/cli
+npm install -g @starmynd1/cli
 ```
 
 ---
@@ -79,7 +79,7 @@ npm install -g @starmynd/cli
 ### First-Time Setup
 
 ```bash
-npm install -g @starmynd/cli
+npm install -g @starmynd1/cli
 starmynd auth login
 starmynd init
 starmynd pull

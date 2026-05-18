@@ -4,7 +4,7 @@ Upload validated local entities to your StarMynd workspace using the StarMynd CL
 
 ## Prerequisites
 
-- StarMynd CLI installed: `npm install -g @starmynd/cli`
+- StarMynd CLI installed: `npm install -g @starmynd1/cli`
 - Authenticated: `starmynd auth status` shows valid credentials (run `/setup` if not)
 - All entities pass validation (run `/validate` first)
 

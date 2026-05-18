@@ -9,7 +9,7 @@ slug: tools-claude-md
 
 # StarMynd CLI Tools
 
-These are the tools available via the StarMynd CLI (`@starmynd/cli`).
+These are the tools available via the StarMynd CLI (`@starmynd1/cli`).
 
 The CLI is the primary interface for syncing your local workspace with StarMynd. All entity management (agents, workflows, skills, knowledge) flows through these commands.
 
@@ -53,7 +53,7 @@ The CLI is the primary interface for syncing your local workspace with StarMynd.
 ## Quick Start
 
 ```bash
-npm install -g @starmynd/cli
+npm install -g @starmynd1/cli
 starmynd init                    # Connect to workspace
 starmynd pull                    # Download workspace state
 starmynd validate agents/        # Validate local files
