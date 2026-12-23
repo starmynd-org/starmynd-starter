@@ -202,8 +202,8 @@ variables:
     default: "30"
     description: Number of days to look back for the analysis window
   workspace_id:
-    default: "4662aac6-9465-4a92-aeb8-287eaa203e24"
-    description: Lavley workspace UUID
+    default: "<workspace-uuid>"
+    description: Target workspace UUID
 ```
 
 Fields on the object form:
